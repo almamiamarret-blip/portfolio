@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alma-Mia Marret | Electrical Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2230;--soft:#6d6275;--bg:#fafafb;--rose:#f6c9d3;--peach:#ffd9c2;--lilac:#e3d4f5;--teal:#0e5e6f;--card:#fff;--r:26px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;line-height:1.55}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.1}
+.mono,.tag,.chip,.tap,figcaption,.stats div{font-family:'JetBrains Mono',monospace}
+body:before{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(#0e5e6f12 1px,transparent 1px),linear-gradient(90deg,#0e5e6f12 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.cable{position:fixed;left:14px;top:0;height:100%;width:30px;z-index:1;pointer-events:none}
+.cable path{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:6 8;opacity:.4;animation:flow 2s linear infinite}
+
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media(max-width:700px){}
+.cv{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 10px 30px #5b3a6a14}
+.cv iframe{width:100%;height:720px;border:1px solid #0e5e6f33;border-radius:12px;background:#fafafa}
+.cv .pills{margin-bottom:14px}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#dfeff2;top:-80px;left:-100px}
+.b2{width:380px;height:380px;background:var(--lilac);top:35vh;right:-120px;animation-delay:-6s}
+.b3{width:340px;height:340px;background:#eceaf6;bottom:-80px;left:25vw;animation-delay:-11s}
+@keyframes float{50%{transform:translate(40px,-30px) scale(1.1)}}
+main{position:relative;z-index:1;max-width:1040px;margin:auto;padding:0 22px 80px}
+.hero{min-height:56vh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero .tag{font-weight:600;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem)}
+.hero h1 span{background:linear-gradient(90deg,var(--teal),#d0648a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;color:var(--soft);font-size:1.12rem}
+.wave{width:100%;max-width:640px;height:70px}
+.wave path{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease forwards infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:99px;padding:8px 16px;font-size:.9rem;box-shadow:0 4px 14px #0001;text-decoration:none;color:var(--ink);font-weight:500}
+.pill.go{background:var(--teal);color:#fff}
+h2{font-size:2rem;margin:70px 0 8px}
+.sub{color:var(--soft);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:0 10px 30px #5b3a6a14;transition:transform .35s cubic-bezier(.2,.8,.3,1.3),box-shadow .35s;opacity:0;transform:translateY(30px);border:0;text-align:left;font:inherit;color:inherit;padding:0}
+.card.in{opacity:1;transform:none}
+.card:hover,.card:focus-visible{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px #5b3a6a26;outline:none}
+.card img{width:100%;height:200px;object-fit:cover;object-position:center top;display:block;transition:transform .6s}
+.card.contain img{object-fit:contain;background:#fff}
+.card:hover img{transform:scale(1.07)}
+.cimg{overflow:hidden;background:var(--lilac);flex:none;width:100%}
+.cb{padding:18px 20px 22px}
+.cb h3{font-size:1.3rem;margin-bottom:6px}
+.cb p{color:var(--soft);font-size:.95rem}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:4px 11px;border-radius:99px;margin-bottom:10px;background:var(--peach)}
+.chip.ok{background:#d5f0e3}.chip.wip{background:#fde9b8}
+.tap{display:block;margin-top:12px;color:var(--teal);font-weight:600;font-size:.88rem}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{background:#fff;border-radius:99px;padding:9px 16px;box-shadow:0 4px 12px #0001;transition:transform .25s,background .25s;cursor:default}
+.skills span:hover{transform:scale(1.1) rotate(-3deg);background:var(--rose)}
+.about{background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 10px 30px #5b3a6a14;max-width:760px}
+dialog{border:0;border-radius:var(--r);padding:0;max-width:880px;width:94vw;max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#2b223088;backdrop-filter:blur(4px)}
+dialog#dlg[open]{position:fixed;top:3vh;left:0;right:0;margin:0 auto;max-height:94vh;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(30px)}}
+.dc{padding:28px}
+.dc h2{margin:0 0 6px;font-size:1.9rem}
+.x{position:sticky;top:10px;float:right;margin:10px;border:0;background:#fff;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px #0003;z-index:2}
+.dc p{margin:12px 0;color:#453a4d}
+.dc ul{margin:10px 0 10px 20px;color:#453a4d}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.gal figure{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #0001}
+.gal img{cursor:zoom-in;width:100%;display:block;max-height:300px;object-fit:contain;background:#fafafa}
+.gal figcaption{font-size:.8rem;color:var(--soft);padding:8px 12px}
+.note{background:#fff3d6;border-radius:14px;padding:12px 16px;font-size:.9rem;margin:14px 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.stats div{background:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 4px 12px #0001}
+.stats b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;color:var(--teal)}
+footer{margin-top:70px;text-align:center;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+.board-wrap{position:relative;background:#fff;border-radius:var(--r);padding:14px;box-shadow:0 10px 30px #5b3a6a14}
+#board{width:100%;height:auto;display:block}
+.lbl{font:600 17px 'JetBrains Mono',monospace;fill:#6b2a45;letter-spacing:.04em}
+.chiptxt{font:600 20px 'JetBrains Mono',monospace;fill:#fff}
+.flow path{animation:flow 1.6s linear infinite}
+.part{cursor:pointer;outline:none;transition:transform .3s}
+.part:hover,.part:focus-visible{filter:url(#glow);transform:translateY(-6px)}
+.part:hover .lbl,.part:focus-visible .lbl{fill:var(--teal)}
+.part{transform-box:fill-box;transform-origin:center}
+.hint{position:absolute;right:28px;top:24px;font:600 .8rem 'JetBrains Mono',monospace;color:#c4577a;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+#lb::backdrop{background:#000c}</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+<section class="hero">
+<div class="tag">// electrical engineering portfolio</div>
+<h1>Hi, I'm <span>Alma Marret</span>.</h1>
+<p>Third-year Electrical Engineering (Honours) student at RMIT in Melbourne. Power supplies, PCBs, embedded firmware and a few things I just wanted to exist. Tap a project to see how it works.</p>
+
+<div class="pills"><a class="pill go" href="#work">See my work</a><a class="pill" href="#" id="cvbtn">Open my CV</a><a class="pill" href="mailto:almamia.marret@gmail.com">almamia.marret@gmail.com</a><a class="pill" href="tel:+61435966248">0435 966 248</a><a class="pill" href="https://linkedin.com/in/almamarret" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+
+<h2 id="work">Projects</h2>
+<p class="sub">Tap a component on the board to open that project.</p>
+<div class="board-wrap"><svg id="board" viewBox="0 0 960 620" role="group" aria-label="Project board">
+<defs><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="6" y="6" width="948" height="608" rx="34" fill="#f9c6d4" stroke="#c4577a" stroke-width="4"/>
+<g fill="#fff" stroke="#c4577a" stroke-width="3"><circle cx="40" cy="40" r="11"/><circle cx="920" cy="40" r="11"/><circle cx="40" cy="580" r="11"/><circle cx="920" cy="580" r="11"/></g>
+<g class="traces" fill="none" stroke="#e0709a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M290 150 H355 L375 130 H420"/><path d="M290 180 H355 L375 160 H420"/><path d="M610 135 H700"/><path d="M610 165 H700"/><path d="M575 202 L625 230 V330 H440 V418"/><path d="M72 148 H56 V387 H100"/><path d="M852 150 H890 V450 H820"/><path d="M250 387 H330 L350 407 V480 H378"/><path d="M502 480 H600 L630 450 H720"/></g>
+<g class="flow" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 14" stroke-linecap="round"><path d="M290 150 H355 L375 130 H420"/><path d="M290 180 H355 L375 160 H420"/><path d="M610 135 H700"/><path d="M610 165 H700"/><path d="M575 202 L625 230 V330 H440 V418"/><path d="M72 148 H56 V387 H100"/><path d="M852 150 H890 V450 H820"/><path d="M250 387 H330 L350 407 V480 H378"/><path d="M502 480 H600 L630 450 H720"/></g>
+
+<g class="part" data-id="mp3" tabindex="0" role="button" aria-label="Bluetooth MP3 player"><rect x="80" y="80" width="210" height="140" rx="10" fill="#2b2230"/><path d="M100 100 h40 v14 h-20 v14 h40 v14 h-60z M150 100h40v14h-40z" fill="#f2c14e" opacity=".9"/><rect x="100" y="150" width="170" height="52" rx="6" fill="#3e3248"/><text x="185" y="183" text-anchor="middle" class="chiptxt">ESP32</text><g fill="#f2c14e"><rect x="72" y="100" width="12" height="8"/><rect x="72" y="120" width="12" height="8"/><rect x="72" y="140" width="12" height="8"/><rect x="286" y="140" width="12" height="8"/><rect x="286" y="160" width="12" height="8"/><rect x="286" y="180" width="12" height="8"/></g><text x="185" y="250" text-anchor="middle" class="lbl">U1 · MP3 PLAYER</text></g>
+
+<g class="part" data-id="psu" tabindex="0" role="button" aria-label="3.3 V power supply"><rect x="420" y="70" width="190" height="120" rx="8" fill="#2b2230"/><circle cx="440" cy="90" r="6" fill="#6d6275"/><g fill="#d9d9e3"><rect x="428" y="58" width="10" height="14"/><rect x="428" y="188" width="10" height="14"/><rect x="449" y="58" width="10" height="14"/><rect x="449" y="188" width="10" height="14"/><rect x="470" y="58" width="10" height="14"/><rect x="470" y="188" width="10" height="14"/><rect x="491" y="58" width="10" height="14"/><rect x="491" y="188" width="10" height="14"/><rect x="512" y="58" width="10" height="14"/><rect x="512" y="188" width="10" height="14"/><rect x="533" y="58" width="10" height="14"/><rect x="533" y="188" width="10" height="14"/><rect x="554" y="58" width="10" height="14"/><rect x="554" y="188" width="10" height="14"/><rect x="575" y="58" width="10" height="14"/><rect x="575" y="188" width="10" height="14"/></g><text x="515" y="138" text-anchor="middle" class="chiptxt">LM3524</text><text x="515" y="236" text-anchor="middle" class="lbl">U2 · POWER SUPPLY</text></g>
+
+<g class="part" data-id="emb" tabindex="0" role="button" aria-label="Pelican crossing controller"><rect x="700" y="90" width="140" height="140" rx="8" fill="#2b2230"/><circle cx="718" cy="108" r="5" fill="#6d6275"/><g fill="#d9d9e3"><rect x="710" y="78" width="9" height="13"/><rect x="710" y="229" width="9" height="13"/><rect x="688" y="100" width="13" height="9"/><rect x="839" y="100" width="13" height="9"/><rect x="726" y="78" width="9" height="13"/><rect x="726" y="229" width="9" height="13"/><rect x="688" y="116" width="13" height="9"/><rect x="839" y="116" width="13" height="9"/><rect x="742" y="78" width="9" height="13"/><rect x="742" y="229" width="9" height="13"/><rect x="688" y="132" width="13" height="9"/><rect x="839" y="132" width="13" height="9"/><rect x="758" y="78" width="9" height="13"/><rect x="758" y="229" width="9" height="13"/><rect x="688" y="148" width="13" height="9"/><rect x="839" y="148" width="13" height="9"/><rect x="774" y="78" width="9" height="13"/><rect x="774" y="229" width="9" height="13"/><rect x="688" y="164" width="13" height="9"/><rect x="839" y="164" width="13" height="9"/><rect x="790" y="78" width="9" height="13"/><rect x="790" y="229" width="9" height="13"/><rect x="688" y="180" width="13" height="9"/><rect x="839" y="180" width="13" height="9"/><rect x="806" y="78" width="9" height="13"/><rect x="806" y="229" width="9" height="13"/><rect x="688" y="196" width="13" height="9"/><rect x="839" y="196" width="13" height="9"/><rect x="822" y="78" width="9" height="13"/><rect x="822" y="229" width="9" height="13"/><rect x="688" y="212" width="13" height="9"/><rect x="839" y="212" width="13" height="9"/></g><text x="770" y="168" text-anchor="middle" class="chiptxt">ATmega</text><text x="770" y="186" text-anchor="middle" class="chiptxt">32A</text><text x="770" y="268" text-anchor="middle" class="lbl">U3 · PELICAN CROSSING</text></g>
+
+<g class="part" data-id="dig" tabindex="0" role="button" aria-label="Traffic light controller"><rect x="100" y="355" width="150" height="64" rx="32" fill="#2b2230"/><circle cx="145" cy="387" r="18" fill="#ff5a5f"/><circle cx="175" cy="387" r="18" fill="#ffb627"/><circle cx="205" cy="387" r="18" fill="#3ddc97"/><circle cx="145" cy="387" r="18" fill="none" stroke="#fff" stroke-opacity=".4"/><text x="175" y="460" text-anchor="middle" class="lbl">D1-3 · TRAFFIC LIGHTS</text></g>
+
+<g class="part" data-id="rov" tabindex="0" role="button" aria-label="Rover wheel and resistor decoder"><circle cx="440" cy="480" r="62" fill="#2b2230"/><circle cx="440" cy="480" r="46" fill="none" stroke="#f2c14e" stroke-width="5" stroke-dasharray="10 6"/><g stroke="#d9d9e3" stroke-width="5" stroke-linecap="round"><path d="M440 480 V440 M440 480 L474 500 M440 480 L406 500"/></g><circle cx="440" cy="480" r="9" fill="#f2c14e"/><text x="440" y="580" text-anchor="middle" class="lbl">M1 · ROVER WHEEL</text></g>
+
+<g class="part" data-id="inat" tabindex="0" role="button" aria-label="INeedATutor app"><rect x="720" y="365" width="100" height="170" rx="16" fill="#2b2230"/><rect x="730" y="385" width="80" height="120" rx="6" fill="#0e5e6f"/><rect x="738" y="396" width="64" height="12" rx="3" fill="#fff" opacity=".85"/><rect x="738" y="416" width="64" height="12" rx="3" fill="#fff" opacity=".5"/><rect x="738" y="436" width="40" height="12" rx="3" fill="#fff" opacity=".5"/><circle cx="770" cy="520" r="6" fill="#6d6275"/><text x="770" y="570" text-anchor="middle" class="lbl">J1 · INEEDATUTOR</text></g>
+</svg><div class="hint">tap any part</div></div>
+<div class="pills" id="chips" style="margin-top:18px"></div><div id="grid" hidden></div>
+
+<h2>Tools I use</h2>
+<div class="skills"><span>Altium</span><span>KiCad</span><span>Multisim</span><span>MATLAB</span><span>Simulink</span><span>Stateflow</span><span>SolidWorks</span><span>FreeCAD</span><span>C</span><span>AVR assembly</span><span>ESP32 / ESP-IDF</span><span>FreeRTOS</span><span>Arduino</span><span>Python (basic)</span><span>Flutter</span></div>
+
+
+
+<footer><p>Alma-Mia Marret · Melbourne · <a href="mailto:almamia.marret@gmail.com">almamia.marret@gmail.com</a></p></footer>
+</main>
+<dialog id="dlg"><button class="x" aria-label="Close" onclick="dlg.close()">×</button><div class="dc" id="dc"></div></dialog>
+<dialog id="lb" style="background:transparent;box-shadow:none;max-width:100vw;width:100vw;height:100vh;max-height:100vh;overflow:hidden"><img style="max-width:96vw;max-height:94vh;display:block;margin:auto;border-radius:10px;background:#fff;position:absolute;inset:0;margin:auto;cursor:zoom-out"></dialog>
+<script>
+const P=[
+{id:'mp3',title:'Bluetooth MP3 player',chip:'Prototype works',cls:'ok',img:'mp3_overview1.jpg',blurb:'ESP32 player that streams music from a microSD card to Bluetooth earbuds.',
+body:`<p>A pocket music player I designed from scratch. Songs are stored as MP3 files on a microSD card. An ESP32 reads them, decodes the audio and sends it to wireless earbuds over Bluetooth (the A2DP audio profile). A round display and six buttons let you browse and control it, across an 11-screen interface.</p>
+<h3 style="margin-top:18px">Hardware</h3><ul><li>ESP32 microcontroller (Bluetooth and processing in one chip)</li><li>microSD card module for storage</li><li>Round SPI display, and six push buttons for input</li><li>Built on a breadboard so I could change things quickly while it was still being worked out</li></ul>
+<h3 style="margin-top:18px">Firmware</h3><ul><li>Written in C with ESP-IDF and FreeRTOS</li><li><b>Display flicker:</b> the screen flickered while music played. I moved the screen updates to DMA transfers so the processor wasn't blocked drawing pixels.</li><li><b>Bluetooth memory bug:</b> I tracked down a memory problem in the Bluetooth side that was causing failures.</li></ul>
+<h3 style="margin-top:18px">Enclosure</h3><p>I modelled a parametric case in FreeCAD, so changing a dimension (display size, board size) updates the whole case.</p>
+<div class="note"><b>Honest status:</b> the breadboard prototype works end to end: it reads the SD card, takes button input, shows the 11 screens and plays to AirPods Pro over Bluetooth. Battery life, charging and the final PCB are not built or tested yet, so any runtime figures are estimates. I used AI tools for research and for drafting parts of the code.</div>
+<p><b>Next:</b> design the PCB, add a battery and charging circuit, and measure real battery life.</p>`,
+gal:[['mp3_overview1.jpg','Prototype on the bench (display content blurred)'],['mp3_buttons.jpg','Six-button input'],['cad_exterior.jpg','Enclosure CAD (render)'],['cad_section.jpg','Enclosure cross-section (CAD)']]},
+{id:'psu',title:'3.3 V regulated power supply',chip:'Designed, soldered, tested',cls:'ok',img:'psu_board1.jpg',blurb:'Plug-pack to 3.3 V, 1 A buck converter: designed in Altium, built on a breadboard, soldered and measured.',
+body:`<p>Engineering Design 2 (EEET2257), pair project. The brief: turn a 12 Vrms plug-pack supply into a regulated 3.3 V, 1 A output with less than 66 mV of ripple, using a buck converter. I worked on every stage: calculations, simulation, PCB layout, prototyping, soldering and testing.</p>
+<h3 style="margin-top:18px">1. Design and simulation</h3>
+<ul><li>Bridge rectifier (four 1N4007 diodes) and a large input capacitor give a DC rail of about 17 V.</li><li>An LM3524 PWM controller drives a P-channel MOSFET and a 100 µH inductor. Feedback is a resistor divider against the chip's 2.5 V reference.</li><li>I simulated it in Altium Designer. A calculated 5 µF output capacitor was unstable in simulation, so I moved to larger values (1000 µF).</li></ul>
+<h3 style="margin-top:18px">2. PCB layout</h3><p>I laid out my own board in Altium Designer (the layout and schematic are in the gallery). For the build phase every group was given the same manufactured board, so the board I soldered is the course's standard design, and my own layout was assessed separately.</p>
+<h3 style="margin-top:18px">3. Breadboard prototype</h3><p>Because the circuit switches at around 100 kHz, long breadboard wires add noise. I built and tested it in sections (rectifier first, then the controller) before combining them.</p>
+<h3 style="margin-top:18px">4. Soldering the board</h3><p>I soldered the diodes, resistors, capacitors, the LM3524 controller, MOSFET, inductor, fuse, terminals and test points onto the manufactured board.</p>
+<h3 style="margin-top:18px">5. Testing</h3>
+<div class="stats"><div><b>3.34 to 3.35 V</b>measured output</div><div><b>36 to 46 mV</b>measured ripple</div><div><b>66 mV</b>ripple limit</div></div>
+<p>Measured at 66 Ω, 33 Ω and 3.3 Ω loads. Simulation predicted 18 to 29 mV of ripple; the real board was higher but inside the limit at every load.</p>
+<div class="note"><b>What I learned:</b> we tested with a 33 Ω load where the spec said 10 Ω, and only noticed on the due date, so some measurements couldn't be repeated. Now I check the test conditions before I build.</div>`,
+gal:[['psu_board1.jpg','Assembled and soldered board (top view)'],['psu_board2.jpg','Assembled board, second angle'],['psu_bb1.jpg','Breadboard prototype'],['psu_bb2.jpg','Breadboard prototype, side view'],['ed2_pcb.png','My PCB layout (Altium)'],['ed2_schem.png','Schematic'],['ed2_block.png','Block diagram'],['psu_scope_sw.png','Oscilloscope: switching node'],['ed2_scope.png','Oscilloscope capture'],['ed2_fluke.png','Bench measurement'],['ed2_bar_v.png','Output voltage by load'],['ed2_bar_ripple.png','Ripple: simulated vs measured']]},
+{id:'emb',title:'Pelican crossing controller',chip:'Embedded C + assembly',cls:'ok',img:'emb_board.jpg',blurb:'Keypad-driven pedestrian crossing on an ATmega32A, with hardware timer.',
+body:`<p>Team project with a classmate (Embedded Systems, 2026). The brief: control a pedestrian crossing from an ATmega32A on the OUSB-IO board, in C and AVR assembly.</p>
+<h3 style="margin-top:18px">How it works</h3>
+<ul><li><b>Input:</b> a 4×4 keypad on Port C. Pressing # requests a crossing.</li><li><b>Output:</b> the light sequence shown on LEDs on Port B.</li><li><b>Timing:</b> Timer0 with a 1024 prescaler, preloaded with 139, gives roughly 10 ms ticks at 12 MHz. All the light durations are counted from those ticks.</li><li><b>Edge case:</b> a second request made during a crossing is stored and served afterwards, instead of being lost.</li></ul>
+<h3 style="margin-top:18px">Built up from lab work</h3><p>The keypad code grew out of Laboratory 3, where I read DIP switches on Port C into LEDs on Port B in both assembler and C (the C version compiled to 7 instructions against 17 in my assembler), then scanned the 4×4 keypad and combined two hex key presses into one 8-bit value (VAL = 16 × KEY0 + KEY1).</p>
+<h3 style="margin-top:18px">Debugging</h3><p>I stepped through the code in the Microchip debugger, checking the timer registers and port values at each state, then repeated the tests on the real board.</p>`,
+gal:[['emb_board.jpg','The board'],['emb_cross.png','Crossing sequence'],['emb_dbgC.png','Debugging the C code']]},
+{id:'dig',title:'Traffic light controller',chip:'Simulink + Arduino',cls:'',img:'tl_hw_green.jpg',blurb:'Counter-driven traffic lights with a pedestrian button: simulated, then built.',
+body:`<p>Digital Fundamentals final project (2025), pair project. The task: model a traffic light system in Simulink, then run the same design on real LEDs with an Arduino Uno.</p>
+<h3 style="margin-top:18px">Part 1: timer-driven lights</h3>
+<ul><li>A 4-bit counter (0 to 15) is split into bits A, B, C, D that feed combinational logic.</li><li>Traffic green for 7 s, amber for 3 s, red for 6 s; the pedestrian lights are the opposite (red while cars go, green while traffic is stopped).</li><li>I wrote the truth tables, simplified the outputs with Karnaugh maps and Boolean algebra, and built them as logic blocks.</li></ul>
+<h3 style="margin-top:18px">Part 2: pedestrian button</h3><p>A finite state machine (Green, Amber, Red) built in Stateflow. The lights stay green until the pedestrian button is pushed, then amber for 3 s and red for 6 s before returning to green.</p>
+<h3 style="margin-top:18px">Bugs found by testing</h3><ul><li>The amber light never came on: a missing minterm in the K-map logic.</li><li>The pedestrian red light was off during amber, so neither pedestrian light was on. It wasn't obvious in simulation but was clear on the real LEDs, and I fixed the Boolean expression.</li></ul><p>Testing on hardware caught a logic fault the simulation hid.</p>`,
+gal:[['tl_hw_green.jpg','Arduino and LEDs on a breadboard'],['tl_hw_button.jpg','Part 2 with the pedestrian button'],['tl_button_close.jpg','Pedestrian button close-up'],['tl_fsm_flow.jpg','State machine flowchart'],['tl_stt.jpg','Stateflow state transition table'],['traffic_stateflow.jpg','Stateflow model']]},
+{id:'rov',title:'Rover wheel + resistor decoder',chip:'CAD + MATLAB',cls:'',img:'rover_wheel.jpg',blurb:'A SolidWorks wheel subsystem and a MATLAB colour-code tool.',
+body:`<h3>Lunar rover wheel (SolidWorks)</h3><p>I modelled a wheel subsystem for a lunar rover as a 3D part and produced the technical drawing with the views, dimensions and title block a manufacturer would expect.</p>
+<h3 style="margin-top:18px">Resistor colour code decoder (MATLAB)</h3><p>A small program that takes the colour bands on a resistor and works out its value and tolerance, so you don't have to look up the chart each time.</p>`,
+gal:[['rover_wheel.jpg','Rover wheel (SolidWorks)'],['resistor_decoder.jpg','Resistor decoder (MATLAB)']]},
+{id:'inat',title:'INeedATutor',chip:'Launching 27 Jan 2027',cls:'wip',img:'inat1.jpg',blurb:'The tutoring app I founded and build on my own.',
+body:`<p>I started INeedATutor after years of tutoring local families. It's a Melbourne platform with bookings, payments, scheduling and messaging in one place. Tutors have a Working With Children Check, parents can see every message, younger students get supervised accounts, and 3% of every booking is set aside in an education fund for children's education.</p>
+<p>I'm the only developer: Flutter app, Supabase, a TypeScript back end with Stripe, Firebase notifications. I use AI coding tools alongside my own work. 100+ tutors have signed up ahead of launch.</p><p style="font-size:.85rem;color:var(--soft)">Screenshots show demo data with fictional names.</p>`,
+gal:[['inat1.jpg',''],['inat3.jpg',''],['inat5.jpg','']]}
+];
+const g=document.getElementById('grid'),dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
+const open=p=>{dc.innerHTML=`<h2>${p.title}</h2><span class="chip ${p.cls}">${p.chip}</span>${p.body}<div class="gal">${p.gal.map(([f,c])=>`<figure><img src="images/${f}" alt="${c||p.title}" loading="lazy">${c?`<figcaption>${c}</figcaption>`:''}</figure>`).join('')}</div>`;dlg.showModal();dlg.scrollTop=0};
+document.querySelectorAll('.part').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);el.onclick=()=>open(p);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(p)}}});
+document.getElementById('cvbtn').onclick=e=>{e.preventDefault();dc.innerHTML='<img src="images/cv-1.png" alt="CV of Alma-Mia Marret" style="width:100%;border-radius:12px">';dlg.showModal();dlg.scrollTop=0};
+const ch=document.getElementById('chips');P.forEach(p=>{const a=document.createElement('button');a.className='pill';a.style.border=0;a.style.cursor='pointer';a.textContent=p.title;a.onclick=()=>open(p);ch.appendChild(a)});
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*80);io.unobserve(e.target)}}),{threshold:.15});
+
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const im=e.target.closest('figure img');if(im){const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.showModal()}});
+document.getElementById('lb').onclick=e=>{e.currentTarget.close()};
+
+</script></body></html>
