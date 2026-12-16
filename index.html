@@ -176,7 +176,7 @@ gal:[['inat1.jpg',''],['inat3.jpg',''],['inat5.jpg','']]}
 const g=document.getElementById('grid'),dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
 const open=p=>{dc.innerHTML=`<h2>${p.title}</h2><span class="chip ${p.cls}">${p.chip}</span>${p.body}<div class="gal">${p.gal.map(([f,c])=>`<figure><img src="images/${f}" alt="${c||p.title}" loading="lazy">${c?`<figcaption>${c}</figcaption>`:''}</figure>`).join('')}</div>`;dlg.showModal();dlg.scrollTop=0};
 document.querySelectorAll('.part').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);el.onclick=()=>open(p);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(p)}}});
-document.getElementById('cvbtn').onclick=e=>{e.preventDefault();dc.innerHTML='<img src="images/cv-1.png" alt="CV of Alma-Mia Marret" style="width:100%;border-radius:12px">';dlg.showModal();dlg.scrollTop=0};
+document.getElementById('cvbtn').onclick=e=>{e.preventDefault();dc.innerHTML='<p style="margin:0 0 12px"><a class="pill go" href="Alma-Marret-CV.pdf" target="_blank" rel="noopener">Open or download the PDF</a></p><iframe src="Alma-Marret-CV.pdf" title="CV of Alma-Mia Marret" style="width:100%;height:78vh;border:1px solid #0e5e6f33;border-radius:12px;background:#fafafa"></iframe>';dlg.showModal();dlg.scrollTop=0};
 const ch=document.getElementById('chips');P.forEach(p=>{const a=document.createElement('button');a.className='pill';a.style.border=0;a.style.cursor='pointer';a.textContent=p.title;a.onclick=()=>open(p);ch.appendChild(a)});
 const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*80);io.unobserve(e.target)}}),{threshold:.15});
 
